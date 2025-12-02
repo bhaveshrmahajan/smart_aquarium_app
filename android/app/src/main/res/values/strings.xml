@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Aquarium Control</string>
+    <string name="title_activity_main">Aquarium Control</string>
+    <string name="package_name">com.aquarium.control</string>
+    <string name="custom_url_scheme">com.aquarium.control</string>
+    
+    <!-- Shortcuts -->
+    <string name="light_on_short">Light ON</string>
+    <string name="light_on_long">Turn On Light</string>
+    <string name="light_off_short">Light OFF</string>
+    <string name="light_off_long">Turn Off Light</string>
+    <string name="pump_on_short">Pump ON</string>
+    <string name="pump_on_long">Turn On Pump</string>
+    <string name="pump_off_short">Pump OFF</string>
+    <string name="pump_off_long">Turn Off Pump</string>
+</resources>

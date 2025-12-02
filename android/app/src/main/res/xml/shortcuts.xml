@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="light_on"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/light_on_short"
+        android:shortcutLongLabel="@string/light_on_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="aquarium://light/on" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="light_off"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/light_off_short"
+        android:shortcutLongLabel="@string/light_off_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="aquarium://light/off" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="pump_on"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/pump_on_short"
+        android:shortcutLongLabel="@string/pump_on_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="aquarium://pump/on" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="pump_off"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/pump_off_short"
+        android:shortcutLongLabel="@string/pump_off_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="aquarium://pump/off" />
+    </shortcut>
+</shortcuts>

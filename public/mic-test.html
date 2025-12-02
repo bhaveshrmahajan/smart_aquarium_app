@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microphone Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #0f172a;
+            color: white;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            border: none;
+            background: #3b82f6;
+            color: white;
+        }
+        #status {
+            margin: 20px 0;
+            padding: 15px;
+            background: #1e293b;
+            border-radius: 8px;
+            min-height: 100px;
+        }
+        .error { color: #ef4444; }
+        .success { color: #22c55e; }
+    </style>
+</head>
+<body>
+    <h1>🎤 Microphone Test</h1>
+    <button onclick="testMicrophone()">Test Microphone Access</button>
+    <button onclick="testSpeechRecognition()">Test Speech Recognition</button>
+    <div id="status"></div>
+
+    <script>
+        const status = document.getElementById('status');
+
+        async function testMicrophone() {
+            status.innerHTML = '<p>Testing microphone access...</p>';
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                status.innerHTML = '<p class="success">✅ Microphone access granted!</p>';
+                stream.getTracks().forEach(track => track.stop());
+            } catch (error) {
+                status.innerHTML = `<p class="error">❌ Microphone error: ${error.message}</p>
+                    <p>Please check:</p>
+                    <ul>
+                        <li>Browser has microphone permission</li>
+                        <li>Windows has microphone permission for browser</li>
+                        <li>Microphone is not being used by another app</li>
+                    </ul>`;
+            }
+        }
+
+        function testSpeechRecognition() {
+            status.innerHTML = '<p>Testing speech recognition...</p>';
+            
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                status.innerHTML = '<p class="error">❌ Speech Recognition not supported in this browser</p>';
+                return;
+            }
+
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            recognition.onstart = () => {
+                status.innerHTML = '<p class="success">✅ Speech recognition started! Say something...</p>';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = Array.from(event.results)
+                    .map(result => result[0].transcript)
+                    .join('');
+                status.innerHTML = `<p class="success">✅ Heard: "${transcript}"</p>`;
+            };
+
+            recognition.onerror = (event) => {
+                status.innerHTML = `<p class="error">❌ Speech recognition error: ${event.error}</p>
+                    <p>Error details: ${event.message || 'No additional info'}</p>`;
+            };
+
+            recognition.onend = () => {
+                status.innerHTML += '<p>Speech recognition ended.</p>';
+            };
+
+            try {
+                recognition.start();
+            } catch (error) {
+                status.innerHTML = `<p class="error">❌ Failed to start: ${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>
